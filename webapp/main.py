@@ -35,3 +35,19 @@ def generate(body: Body):
     """
     string = base64.b64encode(os.urandom(64))[:body.length].decode('utf-8')
     return {'token': string}
+# Create a FastAPI endpoint that accepts a POST request with a JSON body containing a single field called "text" and returns a checksum of the text
+@app.post('/checksum')
+def checksum(body: Body):
+    """
+    Generate a checksum for the provided text. Example POST request body:
+
+    {
+        "text": "example text"
+    }
+    """
+    import hashlib
+    text = body.length
+    if not text:
+        return {'error': 'No text provided'}
+    checksum_value = hashlib.sha256(text.encode('utf-8')).hexdigest()
+    return {'checksum': checksum_value}
